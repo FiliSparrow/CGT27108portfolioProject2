@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How Maia Branson designed and built this portfolio, including the accessibility audit.">
+  <meta name="author" content="Maia Branson">
+  <title>Process | Maia Branson</title>
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#processNav" data-bs-root-margin="0px 0px -55%" data-bs-smooth-scroll="true">
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Maia Branson</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="hero dot-grid pb-5">
+      <div class="container">
+        <h1 class="display-title mb-3">Process</h1>
+      </div>
+    </header>
+
+    <div class="container section pt-4">
+      <div class="row gx-lg-5">
+
+        <!-- JS component: Bootstrap scrollspy. Sidebar on desktop, dropdown on smaller screens -->
+        <div class="col-lg-3">
+          <div class="dropdown d-lg-none mb-4 process-jump">
+            <button class="btn btn-outline-ink dropdown-toggle w-100 text-start" type="button" data-bs-toggle="dropdown" aria-expanded="false">Jump to a section</button>
+            <ul class="dropdown-menu w-100">
+              <li><a class="dropdown-item" href="#goals">Goals</a></li>
+              <li><a class="dropdown-item" href="#moodboard">Mood board</a></li>
+              <li><a class="dropdown-item" href="#directions">Directions I tried</a></li>
+              <li><a class="dropdown-item" href="#color">Color</a></li>
+              <li><a class="dropdown-item" href="#type">Type</a></li>
+              <li><a class="dropdown-item" href="#mockups">Mockups</a></li>
+              <li><a class="dropdown-item" href="#build">Bootstrap and JavaScript</a></li>
+              <li><a class="dropdown-item" href="#audit">Accessibility audit</a></li>
+            </ul>
+          </div>
+          <nav id="processNav" class="process-nav d-none d-lg-block" aria-label="On this page">
+            <p class="process-nav-label">On this page</p>
+            <a class="nav-link" href="#goals">Goals</a>
+            <a class="nav-link" href="#moodboard">Mood board</a>
+            <a class="nav-link" href="#directions">Directions I tried</a>
+            <a class="nav-link" href="#color">Color</a>
+            <a class="nav-link" href="#type">Type</a>
+            <a class="nav-link" href="#mockups">Mockups</a>
+            <a class="nav-link" href="#build">Bootstrap and JavaScript</a>
+            <a class="nav-link" href="#audit">Accessibility audit</a>
+          </nav>
+        </div>
+
+        <div class="col-lg-9 process-body">
+
+          <section id="goals" aria-labelledby="goals-title">
+            <h2 id="goals-title">Goals</h2>
+            <p>Show both sides of how I work, design and code, in a site that feels like opening my sketchbook.</p>
+          </section>
+
+          <section id="moodboard" aria-labelledby="mood-title">
+            <h2 id="mood-title">Mood board</h2>
+            <p>Dot grid notebooks, the blues of the pool, water, and sky, and my own line art set the tone: calm, technical and a little hand-made.</p>
+            <div class="row g-3">
+              <div class="col-6 col-md-4"><div class="ratio ratio-4x3"><img src="img/process/inspoDotGrid.jpg" alt="chosen direction" style="object-position: center 25%;"></div></div>
+              <div class="col-6 col-md-4"><div class="ratio ratio-4x3"><img src="img/process/blues.jpg" alt="the water and sky for color inspo" style="object-position: center 25%;"></div></div>
+              <div class="col-6 col-md-4"><div class="ratio ratio-4x3"><img src="img/gallery/line-cat.jpg" alt="Line Cat drawing" class="mood-img"></div></div>
+              <div class="col-6 col-md-4"><div class="ratio ratio-4x3"><img src="img/process/chosen.jpg" alt="The final dot grid direction board in Figma" class="mood-img"></div></div>
+            </div>
+          </section>
+
+          <section id="directions" aria-labelledby="dir-title">
+            <h2 id="dir-title">Directions I tried</h2>
+            <p>I explored four directions in Figma, each with its own palette, type and sample homepage. I kept 2's sketchbook idea, paired it with 1's pool blues, swapped lined paper for a dot grid, and dropped the handwritten margin notes to keep pages calm and clean.</p>
+            <div class="row g-4 directions">
+              <figure class="col-12 col-md-6 mb-0"><img src="img/process/DeepEnd.jpg" alt="Direction 1 board: navy, teal and aqua palette"><figcaption>1: Margin Notes</figcaption></figure>
+              <figure class="col-12 col-md-6 mb-0"><img src="img/process/dotGrid.jpg" alt="Direction 2 board: sketchbook layout with a dotted grid"><figcaption>2: Dot Grid</figcaption></figure>
+              <figure class="col-12 col-md-6 mb-0"><img src="img/process/y2k.jpg" alt="Direction 3 board: webtoon-style panels with screentone dots"><figcaption>3: Y2K</figcaption></figure>
+              <figure class="col-12 col-md-6 mb-0"><img src="img/process/purple.jpg" alt="Direction 4 purple classic"><figcaption>4: purple</figcaption></figure>
+            </div>
+          </section>
+
+          <section id="color" aria-labelledby="colour-title">
+            <h2 id="colour-title">Color</h2>
+            <p>Five colors, each with one job. Every text color passes the 4.5:1 contrast minimum against the paper background. Named the colors for easy convence in reference and code.</p>
+            <div class="row g-3">
+              <div class="col-6 col-md"><div class="swatch" style="background:#F2F7FA"></div><p class="swatch-name">Paper #F2F7FA</p><p class="swatch-use">Background</p></div>
+              <div class="col-6 col-md"><div class="swatch" style="background:#0B2340"></div><p class="swatch-name">Navy #0B2340</p><p class="swatch-use">Text, 14.65:1</p></div>
+              <div class="col-6 col-md"><div class="swatch" style="background:#4A5D73"></div><p class="swatch-name">Slate #4A5D73</p><p class="swatch-use">Secondary text, 6.27:1</p></div>
+              <div class="col-6 col-md"><div class="swatch" style="background:#0E7C86"></div><p class="swatch-name">Teal #0E7C86</p><p class="swatch-use">Links and buttons, 4.58:1</p></div>
+              <div class="col-6 col-md"><div class="swatch" style="background:#5FD4D0"></div><p class="swatch-name">Aqua #5FD4D0</p><p class="swatch-use">Accents on navy, 8.89:1</p></div>
+            </div>
+          </section>
+
+          <section id="type" aria-labelledby="type-title">
+            <h2 id="type-title">Type</h2>
+            <p>One family, Figtree, at a clear scale. It's friendly and very legible, and it stays readable at small sizes. Free Google font.</p>
+            <div class="type-specimen">
+              <p class="ts-h1">Heading 1 / 72 ExtraBold</p>
+              <p class="ts-h2">Heading 2 / 44 Bold</p>
+              <p class="ts-body">Body / 18 Regular, 160% line height. Lines stay under about 75 characters so long text is easy to read.</p>
+            </div>
+          </section>
+
+          <section id="mockups" aria-labelledby="mock-title">
+            <h2 id="mock-title">Figma Mockups</h2>
+            <p>After picking a direction, I mocked up every page in Figma at desktop size and edited them before writing any code. Building in Bootstrap, I kept each page's layout distinct and checked every one at phone, tablet and desktop widths. A some of the layout and componets were kept from project one.</p>
+            <div class="row g-3 mockups">
+              <figure class="col-6 col-md-3 mb-0"><img src="img/process/mockup-home.jpg" alt="Figma mockup of the Home page"><figcaption>Home</figcaption></figure>
+              <figure class="col-6 col-md-3 mb-0"><img src="img/process/mockup-work.jpg" alt="Figma mockup of the Work page"><figcaption>Work</figcaption></figure>
+              <figure class="col-6 col-md-3 mb-0"><img src="img/process/mockup-gallery.jpg" alt="Figma mockup of the Gallery page"><figcaption>Gallery</figcaption></figure>
+              <figure class="col-6 col-md-3 mb-0"><img src="img/process/mockup-contact.jpg" alt="Figma mockup of the Contact page"><figcaption>Contact</figcaption></figure>
+            </div>
+          </section>
+
+          <section id="build" aria-labelledby="build-title">
+            <h2 id="build-title">Bootstrap and JavaScript</h2>
+            <p>The site uses Bootstrap 5.3 throughout: the grid, typography, tables, alerts, dropdowns, navbar and forms, with my own theme on top.<br>Learned through class, CGT 353/356, W3Schools, Google, YouTube,  peers.</p>
+            <div class="table-responsive">
+              <table class="table table-striped resume-table">
+                <caption class="visually-hidden">Interactive features and how each is built</caption>
+                <thead><tr><th scope="col">Feature</th><th scope="col">Page</th><th scope="col">How it's built</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Gallery slideshow with a pause button</th><td>Home</td><td>Bootstrap carousel (fade) plus my own play/pause script</td></tr>
+                  <tr><th scope="row">Featured work carousel</th><td>Home</td><td>Bootstrap carousel with custom controls and indicators</td></tr>
+                  <tr><th scope="row">Case study pop-ups</th><td>Work</td><td>Bootstrap modal</td></tr>
+                  <tr><th scope="row">In-page art viewer</th><td>Gallery</td><td>Learned from CGT 353 JavaScript: thumbnails, buttons and arrow keys</td></tr>
+                  <tr><th scope="row">Form validation and success alert</th><td>Contact</td><td>Bootstrap validation styles plus learned from CGT 353</td></tr>
+                  <tr><th scope="row">Section tracking and jump menu</th><td>Process</td><td>Bootstrap scrollspy and dropdown</td></tr>
+                  <tr><th scope="row">Collapsing menu</th><td>Every page</td><td>Bootstrap navbar and collapse</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section id="audit" aria-labelledby="audit-title">
+            <h2 id="audit-title">Accessibility audit</h2>
+            <p>I checked every page against WCAG 2.1 AA. I tested all seven pages at desktop (1440px) and phone (390px) widths: zero violations. Then I tested by hand with the keyboard only, at 320px wide, and with reduced motion turned on.</p>
+            <div class="table-responsive">
+              <table class="table table-striped resume-table">
+                <caption class="visually-hidden">Accessibility checks, WCAG criteria and results</caption>
+                <thead><tr><th scope="col">Check</th><th scope="col">WCAG 2.1</th><th scope="col">Result</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Text contrast of at least 4.5:1</th><td>1.4.3</td><td>Pass. Lowest is teal links at 4.58:1</td></tr>
+                  <tr><th scope="row">Alt text on every meaningful image</th><td>1.1.1</td><td>Pass. Decorative card images use empty alt</td></tr>
+                  <tr><th scope="row">Everything works by keyboard</th><td>2.1.1</td><td>Pass. Native buttons and links; gallery also takes arrow keys</td></tr>
+                  <tr><th scope="row">Skip link to main content</th><td>2.4.1</td><td>Pass. First Tab stop on every page</td></tr>
+                  <tr><th scope="row">Visible focus indicator</th><td>2.4.7</td><td>Pass. 3px teal outline on every control</td></tr>
+                  <tr><th scope="row">Moving content can be paused</th><td>2.2.2</td><td>Pass. Home slideshow has a pause button</td></tr>
+                  <tr><th scope="row">Labels and error messages on form fields</th><td>1.3.1, 3.3.1, 3.3.2</td><td>Pass. Visible labels; specific error text; focus moves to the first error</td></tr>
+                  <tr><th scope="row">Content reflows at 320px with no sideways scroll</th><td>1.4.10</td><td>Pass on all seven pages</td></tr>
+                  <tr><th scope="row">Page language and unique titles</th><td>3.1.1, 2.4.2</td><td>Pass</td></tr>
+                  <tr><th scope="row">Respects reduced motion</th><td>2.3.3</td><td>Pass. Slideshow stays still and transitions turn off</td></tr>
+                  <tr><th scope="row">Screen reader walkthrough</th><td>4.1.2</td><td>---</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- Call to action (on every page) -->
+  <aside class="section-tint py-5" aria-labelledby="chat-title">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4 py-3">
+      <h2 id="chat-title" class="mb-0">Want to chat?</h2>
+      <a class="btn btn-teal" href="contact.html">Get in touch</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between gap-4">
+        <div>
+          <p class="footer-name mb-1">Maia Branson</p>
+        </div>
+        <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0 align-items-start">
+          <li><a href="https://www.linkedin.com/in/maia-branson" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="mailto:mbranso@purdue.edu">Email</a></li>
+          <li><a href="assets/maia-branson-resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li>
+        </ul>
+      </div>
+      <hr class="my-4">
+      <small>&copy; 2026 Maia Branson.</small>
+    </div>
+  </footer>
+
+  <script src="bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

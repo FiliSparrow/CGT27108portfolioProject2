@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Digital illustration, line art and 3D modeling by Maia Branson.">
+  <meta name="author" content="Maia Branson">
+  <title>Gallery | Maia Branson</title>
+  <link rel="stylesheet" href="bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- Navigation -->
+  <nav class="navbar navbar-expand-lg site-nav sticky-top" aria-label="Main">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">Maia Branson</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Open menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="work.html">Work</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="resume.html">Resume</a></li>
+          <li class="nav-item"><a class="nav-link" href="process.html">Process</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main id="main">
+
+    <header class="hero hero-compact dot-grid">
+      <div class="container">
+        <h1 class="display-title mb-0">Gallery</h1>
+      </div>
+    </header>
+
+    <!-- JS component: in-page viewer. Selecting a thumbnail swaps it in here. -->
+    <section class="section section-white" aria-label="Selected piece">
+      <div class="container">
+        <div class="viewer" id="viewer" tabindex="-1">
+          <button type="button" class="viewer-nav" id="viewerPrev" aria-label="Previous piece">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 6l-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="viewer-stage">
+            <img id="viewerImg" src="img/gallery/cloud-wallpaper.jpg" alt="Phone wallpaper of a pink cloud drifting over a blue sky, with a small railing at the bottom">
+          </div>
+          <div class="viewer-info" aria-live="polite">
+            <h2 class="h3 text-white mb-2" id="viewerTitle">Cloud Wallpaper</h2>
+            <p class="viewer-medium mb-3" id="viewerMedium">Digital illustration</p>
+            <p class="viewer-count mb-0" id="viewerCount">1 of 12</p>
+          </div>
+          <button type="button" class="viewer-nav" id="viewerNext" aria-label="Next piece">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        <p class="small text-slate mt-3 mb-0">Tip: use the left and right arrow keys to move between pieces.</p>
+      </div>
+    </section>
+
+    <!-- Masonry grid -->
+    <section class="section pt-5" aria-labelledby="all-title">
+      <div class="container">
+        <ul class="g-grid list-unstyled mb-0">
+          <li class="g-item">
+            <button type="button" class="g-thumb is-current" data-index="0" data-src="img/gallery/cloud-wallpaper.jpg" data-title="Cloud Wallpaper" data-medium="Digital illustration" data-alt="Phone wallpaper of a pink cloud" aria-current="true">
+              <img src="img/gallery/cloud-wallpaper.jpg" alt="" loading="lazy">
+              <span class="g-caption">Cloud Wallpaper</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="1" data-src="img/gallery/angel.jpg" data-title="Angel the Cat" data-medium="Digital illustration" data-alt="Portrait of angel the cat">
+              <img src="img/gallery/angel.jpg" alt="" loading="lazy">
+              <span class="g-caption">Angel the Cat</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="2" data-src="img/gallery/joy.jpg" data-title="Joy the Cat" data-medium="Digital illustration" data-alt="Joy the Cat">
+              <img src="img/gallery/joy.jpg" alt="" loading="lazy">
+              <span class="g-caption">Joy the Cat</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="3" data-src="img/gallery/self-portrait-1.jpg" data-title="Self-Portrait I" data-medium="Digital painting" data-alt="Painted self-portrait">
+              <img src="img/gallery/self-portrait-1.jpg" alt="" loading="lazy">
+              <span class="g-caption">Self-Portrait I</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="4" data-src="img/gallery/butterfly.gif" data-title="Butterfly" data-medium="Animated illustration" data-alt="Animated monarch butterfly">
+              <img src="img/gallery/butterfly.gif" alt="" loading="lazy">
+              <span class="g-caption">Butterfly</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="5" data-src="img/gallery/line-cat.jpg" data-title="Line Cat" data-medium="Line art" data-alt="Single-line ink drawing of a cat">
+              <img src="img/gallery/line-cat.jpg" alt="" loading="lazy">
+              <span class="g-caption">Line-art Cat</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="6" data-src="img/gallery/ellie.jpg" data-title="Ellie" data-medium="Digital drawing" data-alt="Black and white portrait of a girl">
+              <img src="img/gallery/ellie.jpg" alt="" loading="lazy">
+              <span class="g-caption">Ellie</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="7" data-src="img/gallery/cat-wallpaper.jpg" data-title="Cat Wallpaper" data-medium="Digital illustration" data-alt="Phone wallpaper of two black cats">
+              <img src="img/gallery/cat-wallpaper.jpg" alt="" loading="lazy">
+              <span class="g-caption">Cat Wallpaper</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="8" data-src="img/gallery/self-portrait-2.jpg" data-title="Self-Portrait II" data-medium="Line art" data-alt="Light line-art self-portrait">
+              <img src="img/gallery/self-portrait-2.jpg" alt="" loading="lazy">
+              <span class="g-caption">Line-art Self-Portrait II</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="9" data-src="img/gallery/3d-character.jpg" data-title="3D Character" data-medium="3D modeling" data-alt="Wireframe 3D character kneeling and holding a pole">
+              <img src="img/gallery/3d-character.jpg" alt="" loading="lazy">
+              <span class="g-caption">3D Character</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="10" data-src="img/gallery/flower-cat.jpg" data-title="Flower Cat" data-medium="Digital illustration" data-alt="Gray cat with closed eyes resting among cream-colored flowers">
+              <img src="img/gallery/flower-cat.jpg" alt="" loading="lazy">
+              <span class="g-caption">Flower Cat</span>
+            </button>
+          </li>
+          <li class="g-item">
+            <button type="button" class="g-thumb" data-index="11" data-src="img/gallery/unfinished-cat.jpg" data-title="Unfinished Cat" data-medium="Digital illustration, in progress" data-alt="Work-in-progress drawing of a cat">
+              <img src="img/gallery/unfinished-cat.jpg" alt="" loading="lazy">
+              <span class="g-caption">Cat Drawing</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Call to action (on every page) -->
+  <aside class="section-tint py-5" aria-labelledby="chat-title">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-4 py-3">
+      <h2 id="chat-title" class="mb-0">Want to chat?</h2>
+      <a class="btn btn-teal" href="contact.html">Get in touch</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="d-flex flex-wrap justify-content-between gap-4">
+        <div>
+          <p class="footer-name mb-1">Maia Branson</p>
+        </div>
+        <ul class="list-unstyled d-flex flex-wrap gap-4 mb-0 align-items-start">
+          <li><a href="https://www.linkedin.com/in/maia-branson" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="mailto:mbranso@purdue.edu">Email</a></li>
+           <li><a href="assets/maia-branson-resume.pdf" target="_blank" rel="noopener noreferrer">Resume (PDF)</a></li>
+        </ul>
+      </div>
+      <hr class="my-4">
+      <small>&copy; 2026 Maia Branson.</small>
+    </div>
+  </footer>
+
+  <script src="bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
