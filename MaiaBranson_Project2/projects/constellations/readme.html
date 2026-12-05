@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>README</title>
+	<link href="css/readmeStyles.css" rel="stylesheet">
+</head>
+
+<body>
+
+	<!-- Site navigation: the same pages as the rest of the site -->
+	<div class="course-bar">
+	  <nav class="wrap" aria-label="Site pages">
+			<ul>
+				<li><a href="index.html">Home</a></li>
+				<li><a href="index.html#how-title">How to play</a></li>
+				<li><a href="readme.html" aria-current="page">README</a></li>
+			</ul>
+		</nav>
+	</div>
+
+<header class="readme-header">
+		<div class="wrap">
+			<h1>README</h1>
+		</div>
+	</header>
+
+	<main class="wrap readme-main">
+
+		<!-- 1. TOOL -->
+		<section class="card">
+			<h2>AI tool used</h2>
+			<p class="tool-line">Claude</p>
+		</section>
+
+		<!-- 2. PROMPTS -->
+		<section class="card">
+			<h2>Prompts I used</h2>
+			<ol class="prompts">
+				<li>Asked what type of educational game I should do.
+					<span class="prompt">Gave me 10 options I picked this one: <br>
+						7. Constellation Builder: an educational stargazing tool
+<br>
+You connect stars to trace constellations, then read the myth or the astronomy behind each one.
+<br><br>
+Animations: a line draws from star to star, a finished constellation glows and its name fades in, the sky rotates with a time slider, the info drawer slides up, the moon phase changes, and a shooting star marks completion.<br>
+Interactive effects: stars twinkle and grow on hover or focus, a tooltip shows each star's magnitude, keyboard arrows step between stars, and a "show hints" toggle dims the stars you don't need.<br>
+Responsive: desktop shows the sky beside an info panel. Tablet puts the panel underneath. Phone turns the panel into a bottom sheet and enlarges the star tap areas.<br>
+Why it works: it's genuinely educational and the dark sky is striking. The catch is that a night palette moves away from the warm-paper profile, so we'd adjust the profile for this page.</span>
+				</li>
+				<li>How would I go around making the 6 animated interactions? Recommend tutorials on how to do each one.
+					<span class="prompt">It has 9 now, along the way I added, modified, and deleted.<br><br>
+						<ol>Cards deal in one after another: the same slide-in animation, with each card's animation-delay a little later.
+							<ul>
+								<li>W3Schools: "CSS Animations" (the animation-delay section)</li>
+								<li>YouTube: Kevin Powell staggered animation</li>
+							</ul>
+						</ol>
+						<ol>A card flips open: rotateY(180deg) with backface-visibility: hidden
+							<ul>
+								<li>W3Schools: "How To – Flip Card" (w3schools.com/howto/howto_css_flip_card.asp)</li>
+								<li>YouTube: CSS flip card tutorial</li>
+							</ul>
+						</ol>
+						<ol>A star changes colour when clicked: a transition on fill, triggered when JavaScript adds a class.
+							<ul>
+								<li>W3Schools: "CSS Transitions" and "JS classList" (w3schools.com/jsref/prop_element_classlist.asp)</li>
+							</ul>
+						</ol>
+						<ol>A line draws between two stars: animate the SVG properties stroke-dasharray and stroke-dashoffset.
+							<ul>
+								<li>YouTube: SVG line drawing animation CSS</li>
+							</ul>
+						</ol>
+						<ol>Wrong pair shakes and a message slides up: a shake keyframe, plus a message that leaves after setTimeout.
+							<ul>
+								<li>W3Schools: "How To – Shake an Image" (w3schools.com/howto/howto_css_shake_image.asp) and "How To – Snackbar" (w3schools.com/howto/howto_js_snackbar.asp)</li>
+								<li>YouTube: CSS shake animation: JavaScript toast notification tutorial</li>
+							</ul>
+						</ol>
+						<ol>Completion: lines brighten, then the artwork and name fade in: an opacity fade with a short transition-delay.
+							<ul>
+								<li>W3Schools: "CSS Transitions" (the transition-delay section)</li>
+								<li>YouTube: CSS fade in animation</li>
+							</ul>
+						</ol>
+						<ol>"Read the full myth" expands and collapses: a button toggles a class and updates aria-expanded.
+							<ul>
+								<li>W3Schools: "How To – Collapsibles" (w3schools.com/howto/howto_js_collapsible.asp)</li>
+								<li>YouTube: Kevin Powell details summary animation</li>
+							</ul>
+						</ol>
+						<ol>Pop-ups (How to play, Start over) fade in and out: dialog with showModal(), plus a fade animation.
+							<ul>
+								<li></li>
+								<li></li>
+							</ul>
+						</ol>
+						<ol>Cards deal in one after another: the same slide-in animation, with each card's animation-delay a little later.
+							<ul>
+								<li>W3Schools: "HTML dialog tag" (w3schools.com/tags/tag_dialog.asp) and "How To – Modal Boxes" (w3schools.com/howto/howto_css_modals.asp)</li>
+							</ul>
+						</ol>
+						<ol>The phone menu drops down: a menu button toggles a class, and the nav slides down
+							<ul>
+								<li>Learned through class</li>
+								<li>W3Schools: "How To – Mobile Navigation Menu" (w3schools.com/howto/howto_js_mobile_navbar.asp) and "How To – Animated Menu Icon" (w3schools.com/howto/howto_css_menu_icon.asp)</li>
+							</ul>
+						</ol>
+					</span>
+				</li>
+				<li>How do you position the lines and stars in the pixel positions then overlay an image once the constellation is complete?
+					<span class="prompt">How the stars were placed: I gave Claude six constellation pictures. It used a script to find the brightest spots in each picture and record their pixel positions, then checked the count against the artwork. The lines in the game are referenced from the lines in each picture. Each dot was given the name, brightness and colour of the closest real star that I researched from stellarium.com, so the bright stars are accurate and the fainter ones are best guesses. The positions were scaled to fit the game's sky, and each figure was cut out and placed at the same scale, so the artwork lines up with the stars when it fades in. The home page cards use the same shapes, resized to fit each card.<br><br>
+					each star looks like this:
+<br>
+{ name: "Sirius", x: 66.0, y: 38.0, gx: 71.15, gy: 37.63, mag: -1.46, color: "white" }<br>
+gx, gy: the star's position in the game.<br>
+x, y: its position on the card.<br>
+mag: its brightness, which sets the dot size.<br>
+color: the colour it turns when clicked.
+					</span>
+				</li>
+				<li>Identify usability or accessibility concerns and how to implement them.
+					<span class="prompt">
+						<ul>
+						<li>Concern: The game only worked with a mouse.
+Fix: Every star is a keyboard button. Tab moves between stars, Enter selects one, and Esc cancels a selection.</li>
+						<li>Concern: Screen reader users can't see the sky or the lines being drawn.
+Fix: Each star has a label with its name, colour and whether it's finished. A hidden message area announces each move, such as a new line, a wrong pair, or how many lines are left.</li>
+						<li>Concern: Stars are small and hard to tap on a phone.
+Fix: A tap selects the nearest star, so you don't have to hit the dot exactly. Orion, whose stars are close together, gets a taller sky on phones. Hydra's long sky scrolls sideways instead of shrinking.</li>
+						<li>Concern: How to play the game isn't obvious at first.
+Fix: A How to play pop-up opens automatically on the first visit, and it can be reopened from the menu or the toolbar.</li>
+						<li>Concern: Players could get stuck.
+Fix: A Hint button dims the stars that are finished and makes the next star glow.</li>
+						<li>Concern: Mistakes or accidental clicks could ruin progress.
+Fix: Undo removes the last line. Start over asks for confirmation first and names the constellation, so nothing is erased by accident.</li>
+						<li>Concern: Some people get dizzy or distracted from animation.
+Fix: If a user turns on "reduce motion" in their system settings, animations are skipped and changes happen instantly.</li>
+						</ul>
+					</span>
+				</li>
+				<li>What distinct interactive effects should I use and how to implement them?
+					<span class="prompt">It has 6: cards lift and their frames turn gold; stars grow and show a tooltip with name, colour and brightness; a dashed guide line follows the pointer from the selected star; Hint dims finished stars and makes the next one glow; nav links get an underline; the Hint and Sound buttons fill in when on. All of them also work with keyboard focus or a tap, not only hover.</span>
+				</li>
+				<li>Make this site responsive and into 3 media queries.
+					<span class="prompt">There are 2 breakpoints (1280px and 768px), and both change the layout, not just the text size. Cards go from one row to a 3×2 grid to one column. The info panel moves from beside the sky to underneath it. On phones the nav becomes a menu button, toolbar buttons become icons, the sky becomes square (taller for Orion), and Hydra scrolls sideways. I tested at 375, 768 and 1280px, and no page scrolls sideways.</span>
+				</li>
+			</ol>
+		</section>
+
+				<!-- 3. REQUIREMENTS -->
+		<section class="card">
+			<h2>How the project meets the requirements</h2>
+			<table class="requirements">
+				<thead>
+					<tr>
+						<th scope="col">Requirement</th>
+						<th scope="col">How the site meets it</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<th scope="row">Six distinct animated interactions</th>
+						<td>
+							<ol>
+								<li>The cards deal onto the home page one after another.</li>
+								<li>A clicked card flips and grows, then opens its page.</li>
+								<li>A star fades from gold to its real colour when selected.</li>
+								<li>Each correct line draws itself from star to star.</li>
+								<li>A wrong pair shakes the star, and a message slides up and leaves on its own.</li>
+								<li>On completion, the lines brighten and the artwork and name fade in.</li>
+								<li>&ldquo;Read the full myth&rdquo; expands and collapses.</li>
+								<li>The How to play and Start over pop-ups fade and rise in and out.</li>
+								<li>The phone menu drops down.</li>
+							</ol>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Four distinct interactive effects</th>
+						<td>
+							<ol>
+								<li>Cards lift and their frames turn gold.</li>
+								<li>Stars grow and show a tooltip with their name, colour and brightness.</li>
+								<li>A dashed guide line follows the pointer from the selected star.</li>
+								<li>Hint dims finished stars and makes the next one glow.</li>
+								<li>Nav links get an underline.</li>
+								<li>The Hint and Sound buttons fill in when switched on.</li>
+							</ol>
+							<p>Every effect also works with keyboard focus or a tap, not only hover.</p>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Responsive design and media queries</th>
+						<td>
+							<ul>
+								<li>Two breakpoints, at 1280px and 768px, that change the layout, not just the text size.</li>
+								<li>Cards go from one row (desktop) to a 3 &times; 2 grid (tablet) to one column (phone).</li>
+								<li>The information panel moves from beside the sky to underneath it.</li>
+								<li>On phones, the nav becomes a menu button and the toolbar buttons show icons only.</li>
+								<li>On phones, the sky becomes square (taller for Orion) and Hydra&rsquo;s sky scrolls sideways.</li>
+								<li>Tested at 375px, 768px and 1280px, with no sideways scrolling.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">AI-supported planning, evaluation and readme.html</th>
+						<td>
+							<ul>
+								<li>The AI tool used</li>
+								<li>The prompts used</li>
+								<li>A summary of the AI&rsquo;s recommendations</li>
+								<li>How I evaluated those recommendations</li>
+								<li>What I accepted, modified or rejected, and why</li>
+								<li>What I learned (Reflection)</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Functionality, usability and accessibility</th>
+						<td>
+							<ul>
+								<li>JavaScript runs the game: correct and wrong pairs, Hint, Undo, Start over and sound on/off.</li>
+								<li>Start over asks for confirmation and names the constellation.</li>
+								<li>Progress is saved between visits.</li>
+								<li>How to play opens on the first visit and from the nav and toolbar.</li>
+								<li>Every star is a keyboard button (Tab, Enter, Esc).</li>
+								<li>A screen reader announces each move.</li>
+								<li>Tapping selects the nearest star.</li>
+								<li>Pop-ups keep focus inside and return it when closed.</li>
+								<li>The &ldquo;reduce motion&rdquo; setting is respected.</li>
+								<li>Text colours pass WCAG AA contrast.</li>
+								<li>The HTML, CSS and JavaScript files have comments explaining each section.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Visual design and presentation</th>
+						<td>
+							<ul>
+								<li>A consistent night-sky look with cream panels.</li>
+								<li>Gold tarot-style cards for each constellation.</li>
+								<li>Two matching fonts: Fraunces for headings, Source Sans 3 for text.</li>
+								<li>Constellation artwork that fades in on completion.</li>
+								<li>A night-sky photo from Unsplash as the background.</li>
+							</ul>
+						</td>
+					</tr>
+					<tr>
+						<th scope="row">Navigation and files</th>
+						<td>
+							<ul>
+								<li>Every page has the same nav: Home, How to play and Readme.</li>
+								<li>The six constellation pages open from the cards on the home page and at the bottom of each constellation page.</li>
+								<li>Files are organized into css, js, images, audio and fonts folders.</li>
+								<li>Filenames are clear and lowercase, such as orion.html and cygnus-art.png.</li>
+								<li>All links are relative, so the site works on the course server.</li>
+							</ul>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</section>
+
+		<!-- 4. REFLECTION -->
+		<section class="card">
+			<h2>Reflection</h2>
+			<p>The biggest thing I learned is that most animations come down to the same pattern: CSS describes the motion, and JavaScript just adds or removes a class at the right time. Once I understood that, the card flip, the shake, the pop-ups and the expanding myth all made sense as variations of one idea. I also learned how SVG can be animated, like drawing a line with stroke-dashoffset, and how much work goes into accessibility. Making every star a keyboard button, announcing moves for screen readers, and respecting reduced motion showed me that a game needs to work for people who don&rsquo;t use a mouse or can&rsquo;t watch the animations.</p>
+			<p>Working with AI made the project much faster, but I had to steer it the whole time. It suggested ideas like a shooting star, a back-to-home button and an eyebrow label, and I rejected the ones that didn&rsquo;t fit what I pictured. The biggest change was switching the star positions to my own constellation pictures, so the artwork could appear when a constellation is finished. Asking it to explain how things worked, like how the stars were placed from the pictures and which tutorials teach each animation, helped me actually understand the code instead of just copying it. Next time I would plan my breakpoints and content earlier so fewer things need to change along the way.</p>
+		</section>
+
+	</main>
+
+
+</body>
+</html>

@@ -1,0 +1,557 @@
+/* ==========================================================================
+   Constellation (game) pages only
+   --------------------------------------------------------------------------
+   Contents
+     1. Page layout: sky on the left, info panel on the right
+     2. The sky frame and its SVG
+     3. Stars: gold to start, real colour once clicked
+     4. Lines between stars
+     5. Tooltip, hint message and completion title
+     6. Toolbar and progress bar
+     7. Info panel (facts, how to find it, the myth)
+     8. "Choose another card" section
+     9. Responsive breakpoints
+   ========================================================================== */
+
+/* 1. Layout --------------------------------------------------------------- */
+.game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--space-6);
+  align-items: start;
+  padding-bottom: var(--space-7);
+}
+
+.game-title {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-bottom: var(--space-3);
+}
+.game-title h1 {
+  font-size: var(--text-h1);
+}
+.game-title p {
+  color: var(--on-sky-muted);
+  font-size: 1.125rem;
+}
+
+/* 2. Sky ------------------------------------------------------------------ */
+.sky-frame {
+  position: relative;
+  border: 1px solid var(--sky-border);
+  border-radius: var(--radius);
+  background: radial-gradient(ellipse at 50% 40%, rgba(28, 42, 85, 0.65), rgba(10, 15, 33, 0.75));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+}
+
+/* Only Hydra needs this: on phones its long body scrolls sideways inside the frame */
+.sky-scroll {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.sky {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  touch-action: manipulation;
+  cursor: crosshair;
+}
+.sky > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bg-star {
+  fill: #fff;
+}
+
+/* 3. Stars ---------------------------------------------------------------- */
+.star {
+  cursor: pointer;
+}
+.star:focus {
+  outline: none;
+}
+
+/* Every star shows its real colour once it has been clicked.
+   The colour fades in (animation: colour reveal). */
+.star-core {
+  fill: var(--gold);
+  transition: fill var(--motion-300) var(--ease-out);
+}
+.star-halo {
+  fill: var(--gold);
+  opacity: 0.16;
+  transition: fill var(--motion-300) var(--ease-out), opacity var(--motion-200) ease;
+}
+.star[data-revealed="true"][data-color="blue"] .star-core,
+.star[data-revealed="true"][data-color="blue"] .star-halo { fill: var(--star-blue); }
+.star[data-revealed="true"][data-color="white"] .star-core,
+.star[data-revealed="true"][data-color="white"] .star-halo { fill: var(--star-white); }
+.star[data-revealed="true"][data-color="yellow"] .star-core,
+.star[data-revealed="true"][data-color="yellow"] .star-halo { fill: var(--star-yellow); }
+.star[data-revealed="true"][data-color="orange"] .star-core,
+.star[data-revealed="true"][data-color="orange"] .star-halo { fill: var(--star-orange); }
+
+/* The star grows a little on hover or keyboard focus */
+.star-body {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform var(--motion-200) var(--ease-out);
+}
+.star:hover .star-body,
+.star:focus-visible .star-body,
+.star.is-pointed .star-body {
+  transform: scale(1.35);
+}
+.star:hover .star-halo,
+.star:focus-visible .star-halo,
+.star.is-pointed .star-halo {
+  opacity: 0.35;
+}
+
+/* Focus and selection rings */
+.star-focus,
+.star-ring {
+  fill: none;
+  stroke-width: 0.35;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: opacity var(--motion-150) ease, transform var(--motion-200) var(--ease-out);
+}
+.star-focus {
+  stroke: var(--on-sky);
+  stroke-dasharray: 0.9 0.7;
+}
+.star:focus-visible .star-focus {
+  opacity: 1;
+}
+.star-ring {
+  stroke: var(--gold);
+  transform: scale(0.6);
+}
+.star.is-selected .star-ring {
+  opacity: 1;
+  transform: none;
+}
+
+/* Animation: a wrong pair makes the star shake */
+.star.is-wrong .star-body {
+  animation: star-shake var(--motion-300) ease-in-out;
+}
+@keyframes star-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-1.2px); }
+  40% { transform: translateX(1.2px); }
+  60% { transform: translateX(-0.8px); }
+  80% { transform: translateX(0.8px); }
+}
+
+/* Interactive effect: Hint mode dims the stars that are already finished
+   and gently pulses one star that still needs a line */
+.sky.is-hinting .star.is-finished {
+  opacity: 0.35;
+}
+.sky.is-hinting .star.is-hint .star-halo {
+  animation: hint-pulse 1.2s ease-in-out infinite;
+}
+@keyframes hint-pulse {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.6; }
+}
+
+/* 4. Lines ---------------------------------------------------------------- */
+.link {
+  stroke: var(--line);
+  stroke-width: 0.45;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+/* Animation: each new line draws itself from the first star to the second */
+.link.is-new {
+  stroke-dasharray: var(--len);
+  stroke-dashoffset: var(--len);
+  animation: draw-line var(--motion-300) var(--ease-out) forwards;
+}
+@keyframes draw-line {
+  to { stroke-dashoffset: 0; }
+}
+/* Undo fades the last line away */
+.link.is-leaving {
+  animation: fade-out var(--motion-150) var(--ease-in) forwards;
+}
+
+/* The dashed line that follows the pointer after one star is selected */
+.guide {
+  stroke: var(--line);
+  stroke-width: 0.3;
+  stroke-dasharray: 1 1;
+  stroke-linecap: round;
+  opacity: 0;
+  pointer-events: none;
+}
+.guide.is-visible {
+  opacity: 0.6;
+}
+
+/* Finished constellation: the lines brighten */
+.sky.is-complete .link {
+  stroke: #fff6dc;
+  stroke-width: 0.55;
+  transition: stroke var(--motion-300) ease;
+}
+
+/* 5. Tooltip, message and title ------------------------------------------- */
+.star-tip {
+  position: absolute;
+  z-index: 3;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--paper-border);
+  border-radius: 6px;
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: var(--text-secondary);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, calc(-100% - 14px));
+  transition: opacity var(--motion-150) ease;
+}
+.star-tip.is-visible {
+  opacity: 1;
+}
+/* near the top edge the tooltip sits below the star instead */
+.star-tip.is-below {
+  transform: translate(-50%, 18px);
+}
+.star-tip strong {
+  font-weight: 600;
+}
+.star-tip .swatch {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  margin: 0 4px 0 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(31, 36, 51, 0.35);
+  vertical-align: -1px;
+}
+
+/* Animation: messages slide up into view, then slide away on their own */
+.sky-message {
+  position: absolute;
+  left: 50%;
+  bottom: var(--space-4);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: calc(100% - var(--space-6));
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--parchment);
+  color: var(--ink);
+  font-size: var(--text-body);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+  opacity: 0;
+  transform: translate(-50%, 12px);
+  transition: opacity var(--motion-150) var(--ease-in), transform var(--motion-150) var(--ease-in);
+  pointer-events: none;
+}
+.sky-message.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition: opacity var(--motion-200) var(--ease-out), transform var(--motion-200) var(--ease-out);
+}
+.sky-message svg {
+  flex: none;
+  color: var(--accent);
+}
+
+/* Animation: when every line is drawn, the constellation's name fades in */
+.sky-title {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--space-5);
+  z-index: 2;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(8px);
+}
+.sky.is-complete .sky-title {
+  animation: title-in var(--motion-300) var(--ease-out) var(--motion-300) forwards;
+}
+@keyframes title-in {
+  to { opacity: 1; transform: none; }
+}
+.sky-title strong {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff6dc;
+  text-shadow: 0 2px 18px rgba(14, 22, 48, 0.95);
+}
+.sky-title span {
+  color: var(--gold);
+  font-size: var(--text-secondary);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* 6. Toolbar -------------------------------------------------------------- */
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+.toolbar .count {
+  margin-left: auto;
+  color: var(--on-sky-muted);
+  font-size: var(--text-secondary);
+}
+
+.progress {
+  height: 4px;
+  margin-top: var(--space-3);
+  border-radius: 2px;
+  background: rgba(233, 228, 214, 0.15);
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform var(--motion-300) var(--ease-out);
+}
+
+/* 7. Info panel ----------------------------------------------------------- */
+.info {
+  padding: var(--space-5);
+  border: 1px solid var(--paper-border);
+  border-radius: var(--radius);
+  background: var(--parchment);
+  color: var(--ink);
+}
+.info section + section {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--paper-border);
+}
+.info h2 {
+  font-size: var(--text-h3);
+  margin-bottom: var(--space-2);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  font-size: var(--text-secondary);
+}
+.facts dt {
+  color: var(--ink-muted);
+}
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+.colour-key {
+  margin-top: var(--space-3);
+  font-size: var(--text-secondary);
+  color: var(--ink-muted);
+}
+
+/* "Read the full myth" button and the panel it opens */
+.link-button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 44px;
+  margin-top: var(--space-1);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.link-button:hover {
+  color: var(--accent-hover);
+}
+.link-button svg {
+  transition: transform var(--motion-200) var(--ease-out);
+}
+.link-button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+/* Animation: the rest of the myth fades and slides into view when opened */
+.myth-more[hidden] {
+  display: none;
+}
+.myth-more {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: opacity var(--motion-300) var(--ease-out), transform var(--motion-300) var(--ease-out);
+}
+.myth-more.is-open {
+  opacity: 1;
+  transform: none;
+}
+.myth-more.is-closing {
+  transition-duration: var(--motion-150);
+  transition-timing-function: var(--ease-in);
+}
+.info p + p,
+.myth-more p {
+  margin-top: var(--space-3);
+}
+
+.info-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 500;
+}
+.info-footer span {
+  color: var(--ink-muted);
+}
+.info-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent);
+  text-underline-offset: 3px;
+}
+
+.noscript {
+  margin: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-small);
+  background: var(--parchment);
+  color: var(--ink);
+}
+
+/* 8. Other cards ---------------------------------------------------------- */
+.more-cards {
+  padding: var(--space-7) 0;
+  border-top: 1px solid var(--sky-border);
+}
+.more-cards h2 {
+  font-size: var(--text-h3);
+}
+.more-cards .progress-line {
+  margin: var(--space-1) 0 var(--space-5);
+  text-align: left;
+}
+
+/* Hydra only: a note that its sky scrolls sideways on phones */
+.scroll-hint {
+  display: none;
+  padding: var(--space-2) var(--space-3) 0;
+  color: var(--on-sky-muted);
+  font-size: var(--text-secondary);
+}
+
+/* Reduced motion: Hint shows a steady glow instead of a pulse */
+@media (prefers-reduced-motion: reduce) {
+  .sky.is-hinting .star.is-hint .star-halo {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+
+/* 9. Responsive ----------------------------------------------------------- */
+
+/* Tablet (768–1279px): the info panel moves under the sky */
+@media (max-width: 1279.98px) {
+  .game {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .more-cards {
+    max-width: 760px;
+    margin-inline: auto;
+  }
+  .more-cards h2,
+  .more-cards .progress-line {
+    text-align: center;
+  }
+}
+
+/* Phones (up to 767px): a squarer sky, icon-only tool buttons,
+   and Hydra gets a wider sky that scrolls sideways */
+@media (max-width: 767.98px) {
+  .game {
+    gap: var(--space-5);
+  }
+  .game-title h1 {
+    font-size: var(--text-h2);
+  }
+  .sky {
+    aspect-ratio: 1 / 1;
+  }
+  /* Orion is a tall figure with close-together stars: give it more height */
+  .sky--tall {
+    aspect-ratio: 3 / 4;
+  }
+  .sky--wide {
+    width: 640px;
+    aspect-ratio: 16 / 10;
+  }
+  .toolbar {
+    gap: var(--space-2);
+  }
+  .toolbar .btn {
+    padding: 0;
+    width: 44px;
+  }
+  .toolbar .btn-label {
+    /* labels stay available to screen readers */
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .scroll-hint {
+    display: block;
+  }
+  .info {
+    padding: var(--space-4);
+  }
+}
+
+
+/* 10. Artwork overlay ------------------------------------------------------
+   Constellations traced from a picture show that picture once complete.
+   It fades in together with the name. */
+.sky-art {
+  opacity: 0;
+  pointer-events: none;
+}
+.sky.is-complete .sky-art {
+  opacity: 0.9;
+  transition: opacity var(--motion-300) var(--ease-out) var(--motion-300);
+}
