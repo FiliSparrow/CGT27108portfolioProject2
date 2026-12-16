@@ -78,7 +78,7 @@
           }
         })
         .catch(function () {
-          showAlert(false, "Your message didn\'t go through, but what you wrote is still here. Try again in a moment, or email me directly at mbranso@purdue.edu.");
+          showAlert(false, "Your message didn\'t go through, but what you wrote is still here. Try again in a moment, or email me directly at mb.branson@hotmail.com or b.maiab05@gmail.com.");
         })
         .then(function () {
           submitBtn.disabled = false;
