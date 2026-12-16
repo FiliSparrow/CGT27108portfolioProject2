@@ -28,10 +28,23 @@
     });
   }
 
-  /* ---------- Contact: Bootstrap validation + success alert (form doesn't really send) ---------- */
+  /* ---------- Contact: Bootstrap validation, then send by email through FormSubmit ---------- */
   var form = document.getElementById("contactForm");
   if (form) {
     var alertBox = document.getElementById("formAlert");
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var btnText = submitBtn.textContent;
+
+    var showAlert = function (ok, text) {
+      var icon = ok
+        ? '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E7C86"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        : '';
+      alertBox.innerHTML =
+        '<div class="alert ' + (ok ? 'alert-sent' : 'alert-danger') + ' alert-dismissible fade show" role="alert">' +
+        icon + '<span>' + text + '</span>' +
+        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+    };
+
     form.addEventListener("submit", function (e) {
       e.preventDefault();
       if (!form.checkValidity()) {
@@ -40,13 +53,37 @@
         if (firstBad) { firstBad.focus(); }
         return;
       }
-      form.classList.remove("was-validated");
-      form.reset();
-      alertBox.innerHTML =
-        '<div class="alert alert-sent alert-dismissible fade show" role="alert">' +
-        '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#0E7C86"/><path d="M6.5 11.5l3 3 6-6.5" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<span>Message sent. Thanks for reaching out, I\'ll reply within two days.</span>' +
-        '<button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button></div>';
+
+      var data = {};
+      new FormData(form).forEach(function (value, key) { data[key] = value; });
+      data._replyto = data.email;
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending\u2026";
+      alertBox.innerHTML = "";
+
+      fetch(form.action.replace("formsubmit.co/", "formsubmit.co/ajax/"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(data)
+      })
+        .then(function (res) { return res.json().then(function (json) { return { ok: res.ok, json: json }; }); })
+        .then(function (r) {
+          if (r.ok && String(r.json.success) === "true") {
+            form.classList.remove("was-validated");
+            form.reset();
+            showAlert(true, "Message sent. Thanks for reaching out, I\'ll reply within two days.");
+          } else {
+            throw new Error("not sent");
+          }
+        })
+        .catch(function () {
+          showAlert(false, "Your message didn\'t go through, but what you wrote is still here. Try again in a moment, or email me directly at b.maiab05@gmail.com.");
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.textContent = btnText;
+        });
     });
   }
 

@@ -45,9 +45,13 @@
       <div class="container">
         <div class="row gx-lg-5 gy-5">
 
-          <!-- JS component: form with Bootstrap validation -->
+          <!-- JS component: form with Bootstrap validation, sent by email through FormSubmit -->
           <div class="col-lg-7">
-            <form class="contact-card needs-validation" id="contactForm" novalidate>
+            <form class="contact-card needs-validation" id="contactForm" action="https://formsubmit.co/b.maiab05@gmail.com" method="POST" novalidate>
+              <!-- FormSubmit settings: email subject, spam trap (bots fill hidden fields) -->
+              <input type="hidden" name="_subject" value="New message from your portfolio site">
+              <input type="hidden" name="_template" value="table">
+              <input type="text" name="_honey" class="d-none" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="row g-3">
                 <div class="col-md-6">
                   <label for="name" class="form-label">Your name</label>
@@ -74,11 +78,6 @@
                   <label for="message" class="form-label">Message</label>
                   <textarea class="form-control" id="message" name="message" rows="6" placeholder="Tell me a little about the role or project" minlength="10" required></textarea>
                   <div class="invalid-feedback">Write a message of at least 10 characters.</div>
-                </div>
-                <div class="col-12">
-                  <div>
-                    <p class="lead mb-0">This will not send anything</p>
-                  </div>
                 </div>
                 <div class="col-12">
                   <button type="submit" class="btn btn-teal">Send message</button>
